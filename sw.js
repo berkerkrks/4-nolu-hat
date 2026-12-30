@@ -1,5 +1,5 @@
 // İnternet varsa yeni saatler, yoksa ya da yavaşsa telefondaki kopya.
-const C="minibus-2",F=["./","veri.bin","manifest.json","simge-192.png","simge-512.png","simge-180.png"];
+const C="minibus-3",F=["./","veri.bin","manifest.json","simge-192.png","simge-512.png","simge-180.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("minibus-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
