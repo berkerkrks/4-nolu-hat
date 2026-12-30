@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>4 Nolu Hat</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2440">
+<link rel="icon" type="image/png" href="simge-192.png"><link rel="apple-touch-icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="4 Nolu Hat"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0b1a26;color:#eaf4fa;font:500 18px/1.4 "Arial Narrow",Arial,sans-serif}
+form{width:min(100%,400px);padding:24px;display:grid;gap:14px;text-align:center}img{width:96px;border-radius:22px;margin:auto}h1{margin:0;font-size:28px}p{margin:0}
+input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px;padding:0 14px;width:100%;text-align:center}button{background:#ffd43b;color:#0f2433;font-weight:700}#h{color:#ffd43b;min-height:1.4em}[hidden]{display:none!important}</style></head>
+<body><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p>Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
+<input id="k" aria-label="Kod" placeholder="Kod" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Aç</button><p id="h" role="status"></p></form>
+<script>{
+const TUZ="gVVg8y93Jtk4GEP3gr79Vg==",TUR=600000,AD="anahtar",$=i=>document.getElementById(i);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
+// Bağlantının sonuna fazladan karakter gelse de kod bulunur.
+const kod=s=>{const p=s.split("#").pop().toLowerCase().replace(/[^a-z0-9]/g,"");return p.length>=12?p.slice(0,12):null};
+const turet=async k=>new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(TUZ),iterations:TUR},await crypto.subtle.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveBits"]),256));
+const oku=()=>{try{const h=localStorage.getItem(AD);return h?Uint8Array.from(h.match(/../g),x=>parseInt(x,16)):null}catch{return null}};
+let veri;const getir=()=>veri??=fetch("veri.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{veri=null;return null});
+// 1: açıldı, 0: anahtar yanlış, -1: veri yok
+const ac=async a=>{
+  const v=await getir();if(!v)return -1;let s;
+  try{s=await crypto.subtle.decrypt({name:"AES-GCM",iv:v.slice(0,12)},await crypto.subtle.importKey("raw",a,"AES-GCM",false,["decrypt"]),v.slice(12))}catch{return 0}
+  try{localStorage.setItem(AD,hex(a))}catch{}
+  document.open();document.write(new TextDecoder().decode(s));document.close();return 1};
+const sor=(m="")=>{$("f").hidden=false;$("h").textContent=m};
+const YOK="İnternet bağlantısı yok. Bağlanıp yeniden deneyin.";
+const dene=async k=>{$("h").textContent="Açılıyor";const r=await ac(await turet(k));if(r!==1)sor(r?YOK:"Kod yanlış. Kontrol edip yeniden girin.")};
+$("f").onsubmit=e=>{e.preventDefault();const k=kod($("k").value);k?dene(k):sor("Kod 12 karakter olmalı.")};
+addEventListener("hashchange",()=>{const k=kod(location.hash);if(k)dene(k)});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.istemHazir=e});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+(async()=>{
+  const a=oku(),k=kod(location.hash);
+  if(a){const r=await ac(a);if(r===1)return;if(r===-1)return sor(YOK)}
+  if(k)return dene(k);sor()})();
+}</script></body></html>
