@@ -7,7 +7,25 @@
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0b1a26;color:#eaf4fa;font:500 18px/1.4 "Arial Narrow",Arial,sans-serif}
 form{width:min(100%,400px);padding:24px;display:grid;gap:14px;text-align:center}img{width:96px;border-radius:22px;margin:auto}h1{margin:0;font-size:28px}p{margin:0}
 input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px;padding:0 14px;width:100%;text-align:center}button{background:#ffd43b;color:#0f2433;font-weight:700}#h{color:#ffd43b;min-height:1.4em}[hidden]{display:none!important}</style></head>
-<body><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p>Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
+<body><style>
+#acilis{position:fixed;inset:0;z-index:100;overflow:hidden;background:linear-gradient(#0b1a26,#0b2440);cursor:pointer;font:700 40px/1.08 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+#acilis svg{position:absolute;left:50%;top:50%;width:min(300px,78vw);aspect-ratio:256/134;height:auto;transform:translate(-50%,-50%)}
+#acilis i{position:absolute;left:0;right:-120px;top:calc(50% + min(78px,20.4vw));height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 60px);animation:ac-yol .45s linear infinite}
+#acilis p{position:absolute;left:0;right:0;bottom:calc(50% + min(100px,26vw));margin:0;padding:0 16px;text-align:center;color:#fff}#acilis p b{display:block;color:#ffd43b;font-size:54px}
+#acilis.tam{animation:ac-git .25s 1.55s ease-in both}#acilis.tam p{animation:ac-yazi .35s .1s ease-out both}#acilis.tam svg{animation:ac-otobus .4s 1.35s ease-in both}
+@keyframes ac-yol{to{transform:translateX(-60px)}}@keyframes ac-yazi{from{opacity:0;transform:translateY(14px)}}@keyframes ac-otobus{to{transform:translate(110vw,-50%)}}@keyframes ac-git{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#acilis i,#acilis.tam p,#acilis.tam svg{animation:none}}@media print{#acilis{display:none}}
+</style>
+<div id="acilis"><svg viewBox="70 46 256 134" aria-hidden="true"><g><ellipse cx="196" cy="174" rx="116" ry="5" fill="#0006"/>
+<path d="M86 162V84Q86 66 104 66H256Q272 66 280 80L294 108L308 116Q314 120 314 130V162Q314 168 308 168H92Q86 168 86 162Z" fill="#fff"/>
+<path d="M86 128H313Q314 129 314 132V142H86Z" fill="#0a7cc4"/><path d="M86 146H314V150H86Z" fill="#ffd43b"/>
+<path d="M86 154H314V162Q314 168 308 168H92Q86 168 86 162Z" fill="#c3d3dd"/>
+<g fill="#17394f"><rect x="96" y="80" width="38" height="36" rx="5"/><rect x="140" y="80" width="38" height="36" rx="5"/><rect x="232" y="80" width="0" height="0"/><path d="M234 85Q234 80 239 80H256Q264 80 268 87L281 112Q282 116 278 116H239Q234 116 234 111Z"/></g>
+<g fill="#5fa9cd"><path d="M104 80H118L104 116H96V101ZM148 80H162L148 116H140V101ZM242 80H254L240 116H234V101Z"/></g>
+<rect x="185" y="78" width="42" height="84" rx="4" fill="#fff" stroke="#8ba3b1" stroke-width="2"/><rect x="190" y="83" width="32" height="36" rx="4" fill="#17394f"/><path d="M198 83H210L198 119H190V105Z" fill="#5fa9cd"/><rect x="215" y="128" width="8" height="4" rx="2" fill="#48606f"/>
+<rect x="118" y="50" width="142" height="19" rx="5" fill="#17394f"/><text x="189" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffd43b" font-family="inherit">4 NOLU HAT</text>
+<path d="M302 122H313Q314 124 314 134H306Q301 134 301 128Z" fill="#fff3b0" stroke="#d9a400" stroke-width="1.5"/><rect x="86" y="118" width="5" height="16" rx="2" fill="#d8321a"/><rect x="283" y="98" width="7" height="16" rx="3" fill="#17394f"/>
+<g><circle cx="128" cy="164" r="17" fill="#15212a"></circle><circle cx="128" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="128" cy="164" r="3" fill="#6d818d"></circle><circle cx="268" cy="164" r="17" fill="#15212a"></circle><circle cx="268" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="268" cy="164" r="3" fill="#6d818d"></circle></g></g></svg><i></i></div><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p>Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
 <input id="k" aria-label="Kod" placeholder="Kod" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Aç</button><p id="h" role="status"></p></form>
 <script>{
 const TUZ="gVVg8y93Jtk4GEP3gr79Vg==",TUR=600000,AD="anahtar",$=i=>document.getElementById(i);
@@ -23,7 +41,7 @@ const ac=async a=>{
   try{s=await crypto.subtle.decrypt({name:"AES-GCM",iv:v.slice(0,12)},await crypto.subtle.importKey("raw",a,"AES-GCM",false,["decrypt"]),v.slice(12))}catch{return 0}
   try{localStorage.setItem(AD,hex(a))}catch{}
   document.open();document.write(new TextDecoder().decode(s));document.close();return 1};
-const sor=(m="")=>{$("f").hidden=false;$("h").textContent=m};
+const sor=(m="")=>{$("acilis")?.remove();window.acilisGec=true;$("f").hidden=false;$("h").textContent=m};
 const YOK="İnternet bağlantısı yok. Bağlanıp yeniden deneyin.";
 const dene=async k=>{$("h").textContent="Açılıyor";const r=await ac(await turet(k));if(r!==1)sor(r?YOK:"Kod yanlış. Kontrol edip yeniden girin.")};
 $("f").onsubmit=e=>{e.preventDefault();const k=kod($("k").value);k?dene(k):sor("Kod 12 karakter olmalı.")};
