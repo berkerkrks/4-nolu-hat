@@ -32,13 +32,15 @@ input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px
 <g><circle cx="128" cy="164" r="17" fill="#15212a"></circle><circle cx="128" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="128" cy="164" r="3" fill="#6d818d"></circle><circle cx="268" cy="164" r="17" fill="#15212a"></circle><circle cx="268" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="268" cy="164" r="3" fill="#6d818d"></circle></g></g></svg><i></i></div><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p>Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
 <input id="k" aria-label="Kod" placeholder="Kod" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Aç</button><p id="h" role="status"></p></form>
 <script>{
-const TUZ="gVVg8y93Jtk4GEP3gr79Vg==",TUR=600000,AD="anahtar",$=i=>document.getElementById(i);
+const TUZ="gVVg8y93Jtk4GEP3gr79Vg==",ZARF="BNYnZljDKPzRPXc0F6Q4MI-8jIAxubZKq9-v4_P8gcKQnVe8BjMsejGbzCryVyHkO-QWEERJyBijs98BAcBFRqCAz1TDby6hiroKx0dm7fiKeUpVA3CaGEZbuF3uXHXCGzF-_FdyPrMBOevsU4D20w_JXY2vweBWwq74vuI",SUN="https://hat4-bildirim.berkerkrks.workers.dev",TUR=600000,AD="anahtar",$=i=>document.getElementById(i);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
 // Bağlantının sonuna fazladan karakter gelse de kod bulunur.
 const kod=s=>{const p=s.split("#").pop().toLowerCase().replace(/[^a-z0-9]/g,"");return p.length>=12?p.slice(0,12):null};
 const turet=async k=>new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(TUZ),iterations:TUR},await crypto.subtle.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveBits"]),256));
 const oku=()=>{try{const h=localStorage.getItem(AD);return h?Uint8Array.from(h.match(/../g),x=>parseInt(x,16)):null}catch{return null}};
-let veri;const getir=()=>veri??=fetch("veri.bin",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{veri=null;return null});
+const bak=a=>{try{return localStorage.getItem(a)}catch{return null}},yaz=(a,d)=>{try{d===null?localStorage.removeItem(a):localStorage.setItem(a,d)}catch{}};
+const kisisel=k=>k?.[0]==="k"; // kişisel kodlar k ile başlar
+let veri;const getir=()=>$("veri")?Promise.resolve(b64($("veri").textContent).buffer):veri??=fetch("veri.bin",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{veri=null;return null});
 // 1: açıldı, 0: anahtar yanlış, -1: veri yok
 const ac=async a=>{
   const v=await getir();if(!v)return -1;let s;
@@ -47,13 +49,32 @@ const ac=async a=>{
   document.open();document.write(new TextDecoder().decode(s));document.close();return 1};
 const sor=(m="")=>{$("acilis")?.remove();window.acilisGec=true;$("f").hidden=false;$("h").textContent=m};
 const YOK="İnternet bağlantısı yok. Bağlanıp yeniden deneyin.";
-const dene=async k=>{$("h").textContent="Açılıyor";const r=await ac(await turet(k));if(r!==1)sor(r?YOK:"Kod yanlış. Kontrol edip yeniden girin.")};
+// Kişisel kod: içerik anahtarını sunucu verir. 1: açıldı, yoksa gösterilecek yazı.
+const kisi=async k=>{
+  const u=navigator.userAgent,t=window.Telefon,kurulu=!!t||matchMedia("(display-mode:standalone)").matches||!!navigator.standalone;
+  let id=bak("say-id");if(!id){id=hex(crypto.getRandomValues(new Uint8Array(16)));yaz("say-id",id)}
+  const tur=t?"apk":/iPhone|iPad/.test(u)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1?"iphone":/Android/.test(u)?"android":"diger";
+  let c,j;try{c=await fetch(SUN+"/say",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,tur,kurulu,kod:k,zarf:ZARF})});j=await c.json()}catch{return YOK}
+  if(k===kod(location.hash))yaz("son-kod",k);
+  if(c.status===403)return"Bu kod geçerli değil. Yöneticiden yeni bağlantı isteyin.";
+  if(!c.ok||!j.anahtar)return"Olmadı, biraz sonra yeniden deneyin.";
+  yaz("kod",k);yaz("kisi-ad",j.ad);yaz("kapatildi",null);
+  const r=await ac(b64(j.anahtar.replace(/-/g,"+").replace(/_/g,"/")));return r===1?1:r?YOK:"Olmadı, biraz sonra yeniden deneyin."};
+const KAPALI="Erişiminiz kapatıldı. Yöneticiye başvurun.";
+const dene=async k=>{$("h").textContent="Açılıyor";
+  if(kisisel(k)){const r=await kisi(k);if(r!==1)sor(r);return}
+  if(bak("kapatildi"))return sor(KAPALI);const r=await ac(await turet(k));if(r!==1)sor(r?YOK:"Kod yanlış. Kontrol edip yeniden girin.")};
 $("f").onsubmit=e=>{e.preventDefault();const k=kod($("k").value);k?dene(k):sor("Kod 12 karakter olmalı.")};
 addEventListener("hashchange",()=>{const k=kod(location.hash);if(k)dene(k)});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.istemHazir=e});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 (async()=>{
-  const a=oku(),k=kod(location.hash);
+  if(!crypto.subtle)return sor("Bu telefonda açılamıyor. Chrome'u ve Android System WebView'u güncelleyip yeniden deneyin.");
+  const a=oku(),k=kod(location.hash),kk=bak("kod");let m;
+  // Yeni bir kişisel bağlantıya dokunuldu. iPhone ana ekrandan hep aynı adresle açıldığından aynı kod ikinci kez denenmez.
+  if(kisisel(k)&&k!==bak("son-kod")){m=await kisi(k);if(m===1)return}
   if(a){const r=await ac(a);if(r===1)return;if(r===-1)return sor(YOK)}
-  if(k)return dene(k);sor()})();
+  if(kk){m=await kisi(kk);if(m===1)return;return sor(m===YOK?m:bak("kapatildi")?KAPALI:m)}
+  if(m)return sor(m);
+  if(k)return dene(k);sor(bak("kapatildi")?KAPALI:"")})();
 }</script></body></html>
