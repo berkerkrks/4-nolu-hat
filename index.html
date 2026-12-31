@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="4 Nolu Hat"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f6ecd9;color:#33261c;font:500 18px/1.4 "Arial Narrow",Arial,sans-serif}
 form{width:min(100%,400px);padding:24px;display:grid;gap:14px;text-align:center}img{width:96px;border-radius:22px;margin:auto}h1{margin:0;font-size:28px}p{margin:0}
-input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px;padding:0 14px;width:100%;text-align:center}input{border:2px solid #a08d78;background:#fff;color:#33261c}button{background:#1f5b50;color:#fff;font-weight:700}#h{color:#a3260f;min-height:1.4em}[hidden]{display:none!important}</style></head>
+input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px;padding:0 14px;width:100%;text-align:center}input{border:2px solid #a08d78;background:#fff;color:#33261c}button{background:#1f5b50;color:#fff;font-weight:700}#yg{height:44px;background:none;color:#6f5b4a;font-size:18px;font-weight:500;text-decoration:underline}#h{color:#a3260f;min-height:1.4em}[hidden]{display:none!important}</style></head>
 <body><style>
 #acilis{--o:min(300px,78vw,44vh);position:fixed;inset:0;z-index:100;overflow:hidden;background:#f2b56b;cursor:pointer;font:700 40px/1.08 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
 #acilis svg{position:absolute;left:50%;top:50%;height:auto;overflow:visible}
@@ -29,14 +29,14 @@ input,button{font:inherit;font-size:22px;height:56px;border:0;border-radius:12px
 <rect x="185" y="78" width="42" height="84" rx="4" fill="#fff" stroke="#8ba3b1" stroke-width="2"/><rect x="190" y="83" width="32" height="36" rx="4" fill="#17394f"/><path d="M198 83H210L198 119H190V105Z" fill="#5fa9cd"/><rect x="215" y="128" width="8" height="4" rx="2" fill="#48606f"/>
 <rect x="118" y="50" width="142" height="19" rx="5" fill="#17394f"/><text x="189" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#ffd43b" font-family="inherit">4 NOLU HAT</text>
 <path d="M302 122H313Q314 124 314 134H306Q301 134 301 128Z" fill="#fff3b0" stroke="#d9a400" stroke-width="1.5"/><rect x="86" y="118" width="5" height="16" rx="2" fill="#d8321a"/><rect x="283" y="98" width="7" height="16" rx="3" fill="#17394f"/>
-<g><circle cx="128" cy="164" r="17" fill="#15212a"></circle><circle cx="128" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="128" cy="164" r="3" fill="#6d818d"></circle><circle cx="268" cy="164" r="17" fill="#15212a"></circle><circle cx="268" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="268" cy="164" r="3" fill="#6d818d"></circle></g></g></svg><i></i></div><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p>Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
-<input id="k" aria-label="Kod" placeholder="Kod" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Aç</button><p id="h" role="status"></p></form>
+<g><circle cx="128" cy="164" r="17" fill="#15212a"></circle><circle cx="128" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="128" cy="164" r="3" fill="#6d818d"></circle><circle cx="268" cy="164" r="17" fill="#15212a"></circle><circle cx="268" cy="164" r="8" fill="#dbe6ec"></circle><circle cx="268" cy="164" r="3" fill="#6d818d"></circle></g></g></svg><i></i></div><form id="f" hidden><img src="simge-192.png" alt=""><h1>4 Nolu Hat</h1><p id="yazi">Size gönderilen kodu ya da bağlantıyı girin. Bir kez girmeniz yeterli.</p>
+<input id="k" aria-label="Kod" placeholder="Kod" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Aç</button><p id="h" role="status"></p><button type="button" id="yg">Yönetici Girişi</button></form>
 <script>{
-const TUZ="gVVg8y93Jtk4GEP3gr79Vg==",ZARF="BLgz9gUcDXINvQCfz0pfAj9vK3nFalJiMaOjeEbGygACm_--B5T9p1qLEU02AdjBAGqFxFlylB6nn1MH0NgUY250WVRAAu3NCTT7lcnZ8OMxTod_EzZqV2xdxoPkwCUVg_PhqbE076IImJbdFtE_8zLSmvppWdpCdSzbDVA",SUN="https://hat4-bildirim.berkerkrks.workers.dev",TUR=600000,AD="anahtar",$=i=>document.getElementById(i);
+const ZARF="BF_TuEST55peYf3Pws-IsGOB8mETjn6bdAJDAL4TUDYqHHbh4mB8WQCHhiwh12tT_0rclthiO1JoiCEdO3J18sYd-ODK4GNxY63AKdfOehKvrK7xiAY_juGUMejXkxItkObaN8oo7Nb3vuJ6d3q-wpVqY4JV-TSZdgfVz70",SUN="https://hat4-bildirim.berkerkrks.workers.dev",AD="anahtar",$=i=>document.getElementById(i);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,"0")).join("");
 // Bağlantının sonuna fazladan karakter gelse de kod bulunur.
 const kod=s=>{const p=s.split("#").pop().toLowerCase().replace(/[^a-z0-9]/g,"");return p.length>=12?p.slice(0,12):null};
-const turet=async k=>new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(TUZ),iterations:TUR},await crypto.subtle.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveBits"]),256));
+const b64u=s=>b64(s.replace(/-/g,"+").replace(/_/g,"/"));
 const oku=()=>{try{const h=localStorage.getItem(AD);return h?Uint8Array.from(h.match(/../g),x=>parseInt(x,16)):null}catch{return null}};
 const bak=a=>{try{return localStorage.getItem(a)}catch{return null}},yaz=(a,d)=>{try{d===null?localStorage.removeItem(a):localStorage.setItem(a,d)}catch{}};
 const kisisel=k=>k?.[0]==="k"; // kişisel kodlar k ile başlar
@@ -59,13 +59,29 @@ const kisi=async(k,eski)=>{
   if(c.status===403)return j.hata==="telefon"?TELEFON:"Bu kod geçerli değil. Yöneticiden yeni bağlantı isteyin.";
   if(!c.ok||!j.anahtar)return"Olmadı, biraz sonra yeniden deneyin.";
   yaz("kod",k);yaz("kisi-ad",j.ad);yaz("kapatildi",null);
-  const r=await ac(b64(j.anahtar.replace(/-/g,"+").replace(/_/g,"/")));return r===1?1:r?YOK:"Olmadı, biraz sonra yeniden deneyin."};
+  const r=await ac(b64u(j.anahtar));return r===1?1:r?YOK:"Olmadı, biraz sonra yeniden deneyin."};
 const TELEFON="Bu kod başka bir telefonda açılmış. Kendi kodunuzsa yöneticiden telefonu sıfırlamasını isteyin, sonra bağlantıyı yeniden girin.";
+const ORTAK="Ortak kod artık geçerli değil. Yöneticiden size özel bağlantı isteyin.",YAZI=$("yazi").textContent;
 const KAPALI="Erişiminiz kapatıldı. Yöneticiye başvurun.";
 const dene=async k=>{$("h").textContent="Açılıyor";
   if(kisisel(k)){const r=await kisi(k);if(r!==1)sor(r);return}
-  if(bak("kapatildi"))return sor(KAPALI);const r=await ac(await turet(k));if(r!==1)sor(r?YOK:"Kod yanlış. Kontrol edip yeniden girin.")};
-$("f").onsubmit=e=>{e.preventDefault();const k=kod($("k").value);k?dene(k):sor("Kod 12 karakter olmalı.")};
+  sor(bak("kapatildi")?KAPALI:ORTAK)};
+// Yönetici, kişisel kodu olmasa da şifresiyle girer: içerik anahtarını sunucu şifre doğruysa verir. Özet yonetici.js'tekiyle aynıdır.
+const ozet=async s=>hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode("4-nolu-hat-yonetici"),iterations:200000},await crypto.subtle.importKey("raw",new TextEncoder().encode(s),"PBKDF2",false,["deriveBits"]),256)));
+const yonetici=async y=>{
+  let c,j;try{c=await fetch(SUN+"/yonetici",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({islem:"gir",anahtar:y,zarf:ZARF})});j=await c.json()}catch{return YOK}
+  if(c.status===403){yaz("yonetici",null);return"Şifre yanlış."}
+  if(c.status===429)return"Çok fazla yanlış deneme oldu. 10 dakika sonra yeniden deneyin.";
+  if(!c.ok||!j.anahtar)return"Olmadı, biraz sonra yeniden deneyin.";
+  yaz("yonetici",y);yaz("kapatildi",null);const r=await ac(b64u(j.anahtar));return r===1?1:r?YOK:"Olmadı, biraz sonra yeniden deneyin."};
+let sifreli=false;
+$("yg").onclick=()=>{sifreli=!sifreli;const k=$("k");k.value="";k.type=sifreli?"password":"text";k.placeholder=sifreli?"Yönetici Şifresi":"Kod";k.setAttribute("aria-label",k.placeholder);k.autocomplete=sifreli?"current-password":"off";
+  $("yazi").textContent=sifreli?"Yönetici şifrenizi girin.":YAZI;$("yg").textContent=sifreli?"Kodla Gir":"Yönetici Girişi";$("h").textContent="";k.focus()};
+// Ortak kodla girmiş telefon: kayıtlı eski anahtar ve bildirimi kaldırılır.
+const cikar=async()=>{yaz(AD,null);yaz("bildirim",null);window.Telefon?.planla("");try{const s=await(await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription();if(s)await s.unsubscribe()}catch{}};
+$("f").onsubmit=async e=>{e.preventDefault();
+  if(sifreli){const s=$("k").value;if(!s)return;$("h").textContent="Açılıyor";const r=await yonetici(await ozet(s));if(r!==1)sor(r);return}
+  const k=kod($("k").value);k?dene(k):sor("Kod 12 karakter olmalı.")};
 addEventListener("hashchange",()=>{const k=kod(location.hash);if(k)dene(k)});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.istemHazir=e});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -76,6 +92,9 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   if(kisisel(k)&&k!==bak("son-kod")){m=await kisi(k);if(m===1)return}
   if(a){const r=await ac(a);if(r===1)return;if(r===-1)return sor(YOK)}
   if(kk){m=await kisi(kk,true);if(m===1)return;return sor(m===YOK||m===TELEFON?m:bak("kapatildi")?KAPALI:m)}
+  if(bak("yonetici")){const r=await yonetici(bak("yonetici"));if(r===1)return;if(r===YOK)return sor(r)}
+  if(a)await cikar();
   if(m)return sor(m);
+  if(a&&!kisisel(k))return sor(ORTAK);
   if(k)return dene(k);sor(bak("kapatildi")?KAPALI:"")})();
 }</script></body></html>
