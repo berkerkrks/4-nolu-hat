@@ -1,5 +1,5 @@
 // İnternet varsa yeni saatler, yoksa ya da yavaşsa telefondaki kopya.
-const C="minibus-46",F=["./","veri.bin","manifest.json","simge-192.png","simge-512.png","simge-180.png"];
+const C="minibus-47",F=["./","veri.bin","manifest.json","simge-192.png","simge-512.png","simge-180.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("minibus-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
@@ -16,6 +16,6 @@ self.addEventListener("fetch",e=>{
 // Kalkış bildirimi: sunucu yollar, uygulama kapalıyken de gelir.
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch{}
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l.forEach(c=>c.postMessage("bugun"))));
-  e.waitUntil(self.registration.showNotification(d.baslik||"4 Nolu Hat",{body:d.metin||"",icon:"simge-192.png",lang:"tr",tag:d.etiket||"kalkis",renotify:true,vibrate:[400,200,400]}))});
+  e.waitUntil(self.registration.showNotification(d.baslik||"2 - 4 No Hat",{body:d.metin||"",icon:"simge-192.png",lang:"tr",tag:d.etiket||"kalkis",renotify:true,vibrate:[400,200,400]}))});
 self.addEventListener("notificationclick",e=>{e.notification.close();
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l.length?l[0].focus():self.clients.openWindow("./")))});
